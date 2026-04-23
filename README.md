@@ -106,6 +106,48 @@ Abra um terminal e cole:
 chmod +x control_terminal.sh && ./control_terminal.sh
 ```
 
+Após entrar no container usando o script `./control.sh`, você terá um terminal pronto para comandos. O comando padrão para rodar os nós é:
+```bash
+ros2 run <nome_do_pacote> <nome_do_executavel>
+```
+
+#### Exemplo Prático
+Se você criou um pacote chamado `meu_pacote_controle` com um nó chamado `teleop_node`, o comando seria:
+```bash
+ros2 run meu_pacote_controle teleop_node
+```
+
+#### O que pode dar errado (e como resolver)
+Se ao digitar o comando você receber o erro `Package not found`, verifique os seguintes pontos:
+
+
+##### 1. O ambiente foi carregado? (source)
+O ROS 2 só encontra pacotes que estão no "caminho" do terminal atual. Dentro do container, o seu workspace deve ser carregado com:
+
+```bash
+source /ros_ws/install/setup.bash
+```
+
+##### 2. O Pacote foi compilado?
+Se você acabou de criar o pacote ou de adicionar um arquivo novo, o ROS 2 não vai encontrá-lo até que ele seja compilado. Você deve rodar o build (na raiz /ros_ws):
+
+```bash
+# voce deve estar em /ros_ws/
+colcon build --packages-select meu_pacote_controle
+```
+e
+```bash
+voce deve estar em /ros_ws/
+source install/setup.bash
+```
+
+##### 3. Verificando os pacotes instalados
+Para ter certeza de que o seu pacote está visível para o sistema, você pode listar todos os pacotes que o ROS 2 consegue enxergar no momento:
+
+```bash
+ros2 pkg list | grep meu_pacote
+```
+
 ### Dúvidas
 
 Em caso de dúvidas, contate bryanumpierremoreira@gmail.com
