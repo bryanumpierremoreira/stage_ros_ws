@@ -137,7 +137,7 @@ colcon build --packages-select meu_pacote_controle
 ```
 e
 ```bash
-voce deve estar em /ros_ws/
+# voce deve estar em /ros_ws/
 source install/setup.bash
 ```
 
