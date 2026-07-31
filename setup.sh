@@ -36,7 +36,13 @@ cp world/bitmaps/cave_world.png ros_ws/src/stage_ros2/world/bitmaps/cave_world.p
 # 3. Build da Imagem Docker
 echo -e "${GREEN}### Iniciando Build da Imagem Docker ###${NC}"
 # Usamos o caminho relativo ao Dockerfile e o contexto atual (.)
-docker build -t meu_stage_custom -f docker/Dockerfile .
+#docker build -t meu_stage_custom -f docker/Dockerfile .
+# 3. Build da Imagem Docker passando o seu usuário/UID/GID do hosts
+docker build \
+  --build-arg USERNAME=$USER \
+  --build-arg USER_UID=$(id -u) \
+  --build-arg USER_GID=$(id -g) \
+  -t meu_stage_custom -f docker/Dockerfile .
 
 echo -e "${GREEN}### Setup concluído! ###${NC}"
 echo "Para rodar o simulador, use o comando de execução com suporte à interface gráfica."
