@@ -46,5 +46,5 @@ RUN /bin/bash -c "source /opt/ros/humble/setup.bash && \
 
 # Configura o bash para carregar o ambiente automaticamente ao abrir o container
 RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc && \
-    echo "source /ros2_ws/install/setup.bash" >> ~/.bashrc
+    echo "source /ros_ws/install/setup.bash" >> ~/.bashrc
 
